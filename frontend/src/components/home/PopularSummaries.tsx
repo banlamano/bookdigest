@@ -39,12 +39,12 @@ export function PopularSummaries({ language }: { language: string }) {
     <section className="py-16 bg-gray-50 dark:bg-gray-800" aria-labelledby="popular-summaries">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 id="popular-summaries" className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">
-          {isDe ? 'Beliebte Zusammenfassungen' : 'Popular book summaries'}
+          {isDe ? 'Ausgewählte Zusammenfassungen' : 'Selected book summaries'}
         </h2>
         <p className="text-gray-600 dark:text-gray-400 mb-8">
           {isDe
-            ? 'Was Leser gerade suchen — Handlung, Themen und Kernaussagen in 15 Minuten.'
-            : 'What readers are searching for right now — plot, themes and key takeaways in 15 minutes.'}
+            ? 'Eine Auswahl — Handlung, Themen und Kernaussagen in 15 Minuten.'
+            : 'A selection — plot, themes and key takeaways in 15 minutes.'}
         </p>
 
         <div className="grid gap-8 md:grid-cols-2">
