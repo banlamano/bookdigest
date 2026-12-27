@@ -1086,11 +1086,28 @@ function getLanguageFromStorage(): Language | null {
   return null;
 }
 
-export function LanguageProvider({ children, initialLanguage = 'en' }: { children: ReactNode; initialLanguage?: Language }) {
+export function LanguageProvider({
+  children,
+  initialLanguage = 'en',
+  forceLanguage = false,
+}: {
+  children: ReactNode;
+  initialLanguage?: Language;
+  /** The landing URL is itself in initialLanguage; it wins over the cookie. */
+  forceLanguage?: boolean;
+}) {
   const [language, setLanguageState] = useState<Language>(initialLanguage);
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
+    // Landing on a German URL keeps German. Falling back to the cookie (which the
+    // middleware sets to "en" for anyone without a German browser, Googlebot
+    // included) made the book page redirect itself to the English version.
+    if (forceLanguage) {
+      Cookies.set('language', initialLanguage, { expires: 365, path: '/' });
+      setIsReady(true);
+      return;
+    }
     const stored = getLanguageFromStorage();
     if (stored) {
       if (stored !== initialLanguage) {
@@ -1104,7 +1121,7 @@ export function LanguageProvider({ children, initialLanguage = 'en' }: { childre
       }
     }
     setIsReady(true);
-  }, [initialLanguage]);
+  }, [initialLanguage, forceLanguage]);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);

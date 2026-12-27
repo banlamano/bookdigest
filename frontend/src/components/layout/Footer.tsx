@@ -47,6 +47,19 @@ export function Footer() {
                   {t('nav.features')}
                 </Link>
               </li>
+              {/* Plain links into the German catalog from every page; German books
+                  are otherwise only reachable with a German language cookie. <a> instead of
+                  Link: a full load lets the layout switch the UI to German. */}
+              <li>
+                <a href="/de" hrefLang="de" lang="de" className="text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400">
+                  BookDigest auf Deutsch
+                </a>
+              </li>
+              <li>
+                <a href="/de/buecher" hrefLang="de" lang="de" className="text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400">
+                  Deutsche Buchzusammenfassungen
+                </a>
+              </li>
             </ul>
           </div>
 

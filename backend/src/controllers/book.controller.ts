@@ -15,7 +15,11 @@ import { logger } from '../utils/logger';
 export const getBookSlugs = async (_req: Request, res: Response, next: NextFunction) => {
   try {
     const books = await prisma.book.findMany({
-      select: { id: true, slug: true, title: true, updatedAt: true, createdAt: true },
+      select: {
+        id: true, slug: true, title: true, updatedAt: true, createdAt: true,
+        // Used by the /de/buecher index
+        author: true, language: true, category: { select: { slug: true } },
+      },
       orderBy: { createdAt: 'desc' },
     });
 

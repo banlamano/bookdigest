@@ -6,7 +6,15 @@ import { ThemeProvider } from 'next-themes';
 import { useState } from 'react';
 import { LanguageProvider } from './LanguageProvider';
 
-export function Providers({ children, initialLanguage }: { children: React.ReactNode; initialLanguage?: any }) {
+export function Providers({
+  children,
+  initialLanguage,
+  forceLanguage,
+}: {
+  children: React.ReactNode;
+  initialLanguage?: any;
+  forceLanguage?: boolean;
+}) {
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -27,7 +35,7 @@ export function Providers({ children, initialLanguage }: { children: React.React
       disableTransitionOnChange
       storageKey="bookdigest-theme"
     >
-      <LanguageProvider initialLanguage={initialLanguage}>
+      <LanguageProvider initialLanguage={initialLanguage} forceLanguage={forceLanguage}>
         <QueryClientProvider client={queryClient}>
           {children}
           <Toaster

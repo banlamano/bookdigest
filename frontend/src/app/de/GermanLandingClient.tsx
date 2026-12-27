@@ -65,8 +65,8 @@ export default function GermanLandingClient({ initialLanguageCookie }: Props) {
                 7 Tage kostenlos testen
                 <ArrowRight className="w-5 h-5" />
               </Link>
-              <Link href="/library" className="btn-outline text-lg px-8 py-4">
-                Bibliothek durchsuchen
+              <Link href="/de/buecher" className="btn-outline text-lg px-8 py-4">
+                Alle deutschen Bücher ansehen
               </Link>
             </div>
 

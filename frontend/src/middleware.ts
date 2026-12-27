@@ -2,7 +2,10 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 export function middleware(request: NextRequest) {
-  const response = NextResponse.next();
+  // Expose the path to the root layout, which needs it to set <html lang>.
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set('x-pathname', request.nextUrl.pathname);
+  const response = NextResponse.next({ request: { headers: requestHeaders } });
   
   // Prevent caching for all pages
   response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate, s-maxage=0, max-age=0');

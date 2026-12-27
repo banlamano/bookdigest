@@ -9,6 +9,7 @@ import { WebsiteStructuredData, OrganizationStructuredData } from '@/components/
 import { Navbar } from '@/components/layout/Navbar';
 import { PWAInstallPrompt } from '@/components/PWAInstallPrompt';
 import EmailCapturePopup from '@/components/EmailCapturePopup';
+import { getBook, resolveParam } from '@/lib/book-server';
 
 
 const inter = Inter({
@@ -130,7 +131,24 @@ export const metadata: Metadata = {
   // Each indexable page sets its own canonical instead.
 };
 
-export default function RootLayout({
+/**
+ * True when the URL itself is German content: /de, /de/* and German books.
+ * Such pages must be German for everyone. Crawlers send no language cookie, so
+ * going by the cookie alone labelled all German book pages lang="en".
+ */
+async function isGermanPage(pathname: string): Promise<boolean> {
+  if (pathname === '/de' || pathname.startsWith('/de/')) return true;
+  const match = pathname.match(/^\/books\/([^/]+)\/?$/);
+  if (!match) return false;
+  try {
+    const book = await getBook(resolveParam(decodeURIComponent(match[1])).identifier);
+    return book?.language === 'de';
+  } catch {
+    return false; // the page itself reports the API failure
+  }
+}
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -139,7 +157,8 @@ export default function RootLayout({
   const headerList = headers();
   const cookieLang = cookieStore.get('language')?.value;
   const browserLang = headerList.get('accept-language')?.split(',')[0].split('-')[0];
-  const language = cookieLang || (browserLang === 'de' ? 'de' : 'en');
+  const germanPage = await isGermanPage(headerList.get('x-pathname') || '');
+  const language = germanPage ? 'de' : cookieLang || (browserLang === 'de' ? 'de' : 'en');
 
   return (
     <html lang={language} suppressHydrationWarning>
@@ -156,7 +175,7 @@ export default function RootLayout({
         <OrganizationStructuredData />
       </head>
       <body className={`${inter.variable} font-sans antialiased`} suppressHydrationWarning>
-        <Providers initialLanguage={language as any}>
+        <Providers initialLanguage={language as any} forceLanguage={germanPage}>
           <div className="flex min-h-screen flex-col">
             <Navbar />
             <main className="flex-1">{children}</main>
