@@ -3,6 +3,8 @@ import { cookies } from 'next/headers';
 import CategoriesClient from './CategoriesClient';
 
 export const metadata: Metadata = {
+  title: 'Book Summary Categories',
+  description: 'Book summaries by category: business, self-help, psychology, productivity, fiction and more. Pick a topic and find the key insights of its best books.',
   alternates: { canonical: 'https://book-digest.com/categories' },
 };
 
