@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     default: 'BookDigest - Free AI Book Summaries | Learn from 900+ Books in 15 Minutes',
     template: '%s | BookDigest',
   },
-  description: 'Access 900+ free AI-powered book summaries. Read bestselling business, self-help, psychology & personal development books quickly. Get key insights, quotes & action items from top authors. Better than Blinkist - 100% free.',
+  description: 'AI-powered summaries of 900+ business, self-help, psychology and fiction books. Get key insights, quotes and action items in about 15 minutes. Start free with 3 summaries a month.',
   keywords: [
     // Primary keywords
     'book summaries',
@@ -104,7 +104,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://book-digest.com',
     title: 'BookDigest - Free AI Book Summaries | Learn from 900+ Books in 15 Minutes',
-    description: 'Access 900+ free AI-powered book summaries. Read bestselling business, self-help & psychology books quickly. Better than Blinkist - 100% free with key insights & action items.',
+    description: 'AI-powered summaries of 900+ books with key insights and action items. Start free with 3 summaries a month.',
     siteName: 'BookDigest',
     images: [
       {
@@ -121,7 +121,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'BookDigest - Free AI Book Summaries',
-    description: '900+ free book summaries. Learn from bestselling books quickly. Better than Blinkist.',
+    description: 'Summaries of 900+ books in about 15 minutes each. Start free with 3 a month.',
     images: ['/og-image.svg'],
   },
   // No `alternates` here on purpose. A canonical set in the root layout is

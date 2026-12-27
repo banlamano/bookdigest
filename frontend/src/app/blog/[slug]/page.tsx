@@ -133,7 +133,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             {isDe ? 'Bereit zum Lernen?' : 'Ready to Start Learning?'}
           </h3>
           <p className="text-blue-100 mb-6 text-lg">
-            {isDe ? 'Zugang zu 900+ kostenlosen Buchzusammenfassungen auf BookDigest' : 'Access 900+ free book summaries on BookDigest'}
+            {isDe ? 'Über 900 Buchzusammenfassungen auf BookDigest, 3 pro Monat kostenlos' : '900+ book summaries on BookDigest, 3 a month free'}
           </p>
           <Link
             href="/register"

@@ -36,8 +36,8 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Features
     'features.title': 'Why Choose BookDigest?',
-    'features.free.title': '100% Free',
-    'features.free.desc': 'Access book summaries at no cost. No credit card required.',
+    'features.free.title': 'Start Free',
+    'features.free.desc': '3 book summaries a month at no cost. No credit card required.',
     'features.ai.title': 'AI-Powered',
     'features.ai.desc': 'Advanced AI generates comprehensive summaries with key insights.',
     'features.audio.title': 'Audio Available',
@@ -523,7 +523,7 @@ const translations: Record<Language, Record<string, string>> = {
     'blog.backToBlog': '← Back to Blog',
     'blog.by': 'By',
     'blog.ctaTitle': 'Ready to Start Learning?',
-    'blog.ctaSubtitle': 'Access 450+ free book summaries on BookDigest',
+    'blog.ctaSubtitle': 'Access 900+ book summaries on BookDigest, 3 a month free',
     'blog.ctaButton': 'Get Started Free →',
   },
   de: {
@@ -556,8 +556,8 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Features
     'features.title': 'Warum BookDigest?',
-    'features.free.title': '100% Kostenlos',
-    'features.free.desc': 'Zugang zu Buchzusammenfassungen ohne Kosten. Keine Kreditkarte erforderlich.',
+    'features.free.title': 'Kostenlos starten',
+    'features.free.desc': '3 Buchzusammenfassungen pro Monat ohne Kosten. Keine Kreditkarte erforderlich.',
     'features.ai.title': 'KI-gestützt',
     'features.ai.desc': 'Fortgeschrittene KI erstellt umfassende Zusammenfassungen mit wichtigen Erkenntnissen.',
     'features.audio.title': 'Audio verfügbar',
@@ -1051,7 +1051,7 @@ const translations: Record<Language, Record<string, string>> = {
     'blog.backToBlog': '← Zurück zum Blog',
     'blog.by': 'Von',
     'blog.ctaTitle': 'Bereit zum Lernen?',
-    'blog.ctaSubtitle': 'Zugang zu 450+ kostenlosen Buchzusammenfassungen auf BookDigest',
+    'blog.ctaSubtitle': 'Über 900 Buchzusammenfassungen auf BookDigest, 3 pro Monat kostenlos',
     'blog.ctaButton': 'Jetzt kostenlos starten →',
   },
 };

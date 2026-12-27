@@ -137,7 +137,7 @@ export async function GET(request: Request) {
                   display: 'flex',
                 }}
               >
-                🎯 100% Free
+                🎯 Start Free
               </div>
               <div
                 style={{
