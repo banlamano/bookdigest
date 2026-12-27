@@ -1,6 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Three German books carried the title of a different book; their old "-1"
+  // URLs now point at the corrected slugs.
+  async redirects() {
+    return [
+      { source: '/books/wir-gegen-euch-fredrik-backman-1', destination: '/books/bjoernstadt-fredrik-backman', permanent: true },
+      { source: '/books/die-asche-meiner-mutter-frank-mccourt-1', destination: '/books/die-asche-meiner-mutter-frank-mccourt', permanent: true },
+      { source: '/books/trotzdem-ja-zum-leben-sagen-viktor-frankl-1', destination: '/books/der-unbewusste-gott-viktor-frankl', permanent: true },
+    ];
+  },
   images: {
     remotePatterns: [
       {
