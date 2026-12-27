@@ -54,12 +54,34 @@ app.use(cors({
 }));
 
 // Rate limiting
-const limiter = rateLimit({
-  windowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS || '900000'),
+//
+// Requests arrive via Cloudflare → Render, so req.ip is a proxy address shared
+// by many visitors, and every server render on Vercel comes from Vercel's few
+// egress IPs. With one 100-request bucket for all of that, any burst of
+// crawler/bot traffic left the bucket at 0 and the frontend turned every book
+// and category page into a 404 (seen 2026-12-27: /api/* → 429 on first call).
+// Key on the real client IP, and give the public read endpoints the site's
+// pages are rendered from a much larger bucket than writes/auth.
+const windowMs = parseInt(process.env.RATE_LIMIT_WINDOW_MS || '900000');
+const clientKey = (req: express.Request) =>
+  (req.headers['cf-connecting-ip'] as string | undefined) || req.ip || 'unknown';
+const isPublicRead = (req: express.Request) =>
+  req.method === 'GET' && /^\/(books|categories)(\/|$)/.test(req.path);
+
+app.use('/api', rateLimit({
+  windowMs,
   max: parseInt(process.env.RATE_LIMIT_MAX_REQUESTS || '100'),
+  keyGenerator: clientKey,
+  skip: isPublicRead,
   message: 'Too many requests from this IP, please try again later.',
-});
-app.use('/api', limiter);
+}));
+app.use('/api', rateLimit({
+  windowMs,
+  max: parseInt(process.env.RATE_LIMIT_PUBLIC_MAX_REQUESTS || '5000'),
+  keyGenerator: clientKey,
+  skip: (req) => !isPublicRead(req),
+  message: 'Too many requests from this IP, please try again later.',
+}));
 
 // Stripe webhook MUST use raw body and MUST be registered before express.json()
 // This ensures Stripe signature verification works reliably.

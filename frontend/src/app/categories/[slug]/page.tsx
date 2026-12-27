@@ -14,31 +14,37 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://bookdigest-lypx.onre
 // The language must match what the client will render, otherwise the client
 // discards these books and the server HTML ships without any book links —
 // which left Googlebot with no crawl path to the book pages at all.
+// Returns null only for a real 404; 429/5xx/timeouts throw so the page answers
+// 5xx (Google retries) instead of a 404 (Google drops the page).
 async function getCategoryBooks(slug: string, language: string, page = 1) {
+  let res: Response;
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 5000); // 5 second timeout
 
-    const res = await fetch(
+    res = await fetch(
       `${API_URL}/api/categories/${slug}/books?page=${page}&limit=12&language=${language}`,
       {
         cache: 'no-store',
         signal: controller.signal,
       }
     );
-    
+
     clearTimeout(timeoutId);
-    
-    if (!res.ok) {
-      return null;
-    }
-    
-    const data = await res.json();
-    return data?.data || null;
   } catch (error) {
     console.error('Error fetching category:', error);
+    throw new Error(`Category API unreachable for ${slug}`);
+  }
+
+  if (res.status === 404) {
     return null;
   }
+  if (!res.ok) {
+    throw new Error(`Category API returned ${res.status} for ${slug}`);
+  }
+
+  const data = await res.json();
+  return data?.data || null;
 }
 
 /** ?page=N, clamped to a sane positive integer. */

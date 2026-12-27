@@ -13,8 +13,15 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://bookdigest-lypx.onre
 // UUID regex for detecting legacy ID-based URLs
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-// Fetch book data on server (public data only for metadata)
+// Fetch book data on server (public data only for metadata).
+//
+// Returns null ONLY when the API says the book does not exist (404). Any other
+// failure (429 rate limit, 5xx, timeout) throws, so the page answers 5xx and
+// Google retries later. Returning null there used to render a 404, which tells
+// Google the page is gone — every book page 404'd whenever the backend
+// throttled.
 async function getBook(idOrSlug: string, language: string = 'en') {
+  let res: Response;
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 5000); // 5 second timeout
@@ -22,38 +29,42 @@ async function getBook(idOrSlug: string, language: string = 'en') {
     const url = new URL(`${API_URL}/api/books/${idOrSlug}`);
     url.searchParams.append('language', language);
 
-    const res = await fetch(url.toString(), {
+    res = await fetch(url.toString(), {
       cache: 'no-store',
       signal: controller.signal,
     });
 
     clearTimeout(timeoutId);
-
-    // If 401 (auth required), return a minimal book object for the client to handle
-    if (res.status === 401) {
-      return {
-        id: idOrSlug,
-        title: 'Book Summary',
-        author: 'Unknown',
-        requiresAuth: true,
-        _alternateSlug: null,
-      };
-    }
-
-    if (!res.ok) {
-      return null;
-    }
-
-    const data = await res.json();
-    const book = data?.data?.book;
-    if (!book) return null;
-    // Attach alternate-language slug for hreflang tags in metadata
-    book._alternateSlug = data?.data?.alternateSlug || null;
-    return book;
   } catch (error) {
     console.error('Error fetching book:', error);
+    throw new Error(`Book API unreachable for ${idOrSlug}`);
+  }
+
+  // If 401 (auth required), return a minimal book object for the client to handle
+  if (res.status === 401) {
+    return {
+      id: idOrSlug,
+      title: 'Book Summary',
+      author: 'Unknown',
+      requiresAuth: true,
+      _alternateSlug: null,
+    };
+  }
+
+  if (res.status === 404) {
     return null;
   }
+
+  if (!res.ok) {
+    throw new Error(`Book API returned ${res.status} for ${idOrSlug}`);
+  }
+
+  const data = await res.json();
+  const book = data?.data?.book;
+  if (!book) return null;
+  // Attach alternate-language slug for hreflang tags in metadata
+  book._alternateSlug = data?.data?.alternateSlug || null;
+  return book;
 }
 
 // Fetch same-category books server-side so the "Related books" cross-links are
