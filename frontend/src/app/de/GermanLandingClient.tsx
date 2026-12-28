@@ -190,7 +190,7 @@ export default function GermanLandingClient({ initialLanguageCookie }: Props) {
             <Step
               number="3"
               title="15 Minuten lesen oder hören"
-              description="Die wichtigsten Kapitel, Zitate, Insights und Aufgaben – auf Deutsch, von Menschen redigiert."
+              description="Die wichtigsten Kapitel, Zitate, Insights und Aufgaben – auf Deutsch."
             />
             <Step
               number="4"

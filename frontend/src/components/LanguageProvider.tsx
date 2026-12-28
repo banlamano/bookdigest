@@ -497,7 +497,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Email Capture Popup
     'emailPopup.title': 'Get 3 Free Book Summaries!',
-    'emailPopup.subtitle': 'Join 10,000+ readers learning from the best books in just 15 minutes.',
+    'emailPopup.subtitle': 'Get the key ideas from the best books in just 15 minutes.',
     'emailPopup.discount': 'Plus, get early access to Premium with',
     'emailPopup.discountAmount': '20% off!',
     'emailPopup.benefit1Bold': '3 hand-picked summaries',
@@ -1025,7 +1025,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Email Capture Popup
     'emailPopup.title': '3 kostenlose Buchzusammenfassungen!',
-    'emailPopup.subtitle': 'Schließe dich 10.000+ Lesern an, die in nur 15 Minuten von den besten Büchern lernen.',
+    'emailPopup.subtitle': 'Die wichtigsten Ideen aus den besten Büchern in nur 15 Minuten.',
     'emailPopup.discount': 'Zusätzlich erhältst du frühzeitigen Zugang zu Premium mit',
     'emailPopup.discountAmount': '20% Rabatt!',
     'emailPopup.benefit1Bold': '3 handverlesene Zusammenfassungen',
