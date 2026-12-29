@@ -156,7 +156,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // CTA Section
     'cta.title': 'Start your learning journey today',
-    'cta.subtitle': 'Join thousands of learners who are already accelerating their growth with BookDigest',
+    'cta.subtitle': 'Learn the key ideas from books in 15 minutes.',
     'cta.startTrial': 'Start Free Trial',
     'cta.viewPricing': 'View Pricing',
     'cta.trialFeature1': '7-day free trial',
@@ -437,7 +437,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Register page
     'register.title': 'Start your free trial',
-    'register.subtitle': 'Join thousands of learners today. No credit card required.',
+    'register.subtitle': 'Create your account. No credit card required.',
     'register.firstName': 'First Name',
     'register.lastName': 'Last Name',
     'register.emailLabel': 'Email address',
@@ -676,7 +676,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // CTA Section
     'cta.title': 'Starten Sie Ihre Lernreise noch heute',
-    'cta.subtitle': 'Schließen Sie sich Tausenden von Lernenden an, die ihr Wachstum mit BookDigest bereits beschleunigen',
+    'cta.subtitle': 'Lerne die wichtigsten Ideen aus Büchern in 15 Minuten.',
     'cta.startTrial': 'Kostenlose Testversion starten',
     'cta.viewPricing': 'Preise ansehen',
     'cta.trialFeature1': '7-tägige kostenlose Testversion',
@@ -965,7 +965,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Register page
     'register.title': 'Starte deine kostenlose Testphase',
-    'register.subtitle': 'Schließe dich tausenden Lernenden an. Keine Kreditkarte erforderlich.',
+    'register.subtitle': 'Erstelle dein Konto. Keine Kreditkarte erforderlich.',
     'register.firstName': 'Vorname',
     'register.lastName': 'Nachname',
     'register.emailLabel': 'E-Mail-Adresse',

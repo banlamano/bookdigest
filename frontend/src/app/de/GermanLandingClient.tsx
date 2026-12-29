@@ -120,7 +120,7 @@ export default function GermanLandingClient({ initialLanguageCookie }: Props) {
               </h3>
               <ul className="space-y-3 text-gray-700 dark:text-gray-300">
                 <li>10 detaillierte Kapitel + 12 umsetzbare Insights</li>
-                <li>Echtes Deutsch – kein automatisch übersetzter Murks</li>
+                <li>Komplett auf Deutsch, zum Lesen und teilweise zum Hören</li>
                 <li>„Was machst du Montag damit?" am Ende jeder Zusammenfassung</li>
                 <li>
                   9,99 €/Monat oder <strong>6,67 €/Monat</strong> mit Jahresabo (Blinkist: 12,99 €/Monat)
