@@ -32,7 +32,7 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.stats.read': 'Per Summary',
     'hero.stats.readValue': '10–15min',
     'hero.stats.rating': 'With Audio',
-    'hero.stats.ratingValue': '220',
+    'hero.stats.ratingValue': '250+',
 
     // Features
     'features.title': 'Why Choose BookDigest?',
@@ -498,14 +498,12 @@ const translations: Record<Language, Record<string, string>> = {
     // Email Capture Popup
     'emailPopup.title': 'Get 3 Free Book Summaries!',
     'emailPopup.subtitle': 'Get the key ideas from the best books in just 15 minutes.',
-    'emailPopup.discount': 'Plus, get early access to Premium with',
-    'emailPopup.discountAmount': '20% off!',
     'emailPopup.benefit1Bold': '3 hand-picked summaries',
     'emailPopup.benefit1': 'delivered instantly',
     'emailPopup.benefit2Bold': 'Weekly book recommendations',
     'emailPopup.benefit2': 'tailored to your interests',
-    'emailPopup.benefit3Bold': 'Exclusive early access',
-    'emailPopup.benefit3': 'to Premium (launching soon!)',
+    'emailPopup.benefit3Bold': 'Try Premium for 7 days',
+    'emailPopup.benefit3': 'once you have an account',
     'emailPopup.namePlaceholder': 'First name (optional)',
     'emailPopup.placeholder': 'Enter your email address',
     'emailPopup.submit': 'Get My Free Summaries →',
@@ -552,7 +550,7 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.stats.read': 'Pro Zusammenfassung',
     'hero.stats.readValue': '10–15 Min.',
     'hero.stats.rating': 'Mit Audio',
-    'hero.stats.ratingValue': '220',
+    'hero.stats.ratingValue': '250+',
 
     // Features
     'features.title': 'Warum BookDigest?',
@@ -1026,14 +1024,12 @@ const translations: Record<Language, Record<string, string>> = {
     // Email Capture Popup
     'emailPopup.title': '3 kostenlose Buchzusammenfassungen!',
     'emailPopup.subtitle': 'Die wichtigsten Ideen aus den besten Büchern in nur 15 Minuten.',
-    'emailPopup.discount': 'Zusätzlich erhältst du frühzeitigen Zugang zu Premium mit',
-    'emailPopup.discountAmount': '20% Rabatt!',
     'emailPopup.benefit1Bold': '3 handverlesene Zusammenfassungen',
     'emailPopup.benefit1': 'sofort geliefert',
     'emailPopup.benefit2Bold': 'Wöchentliche Buchempfehlungen',
     'emailPopup.benefit2': 'auf deine Interessen zugeschnitten',
-    'emailPopup.benefit3Bold': 'Exklusiver Frühzugang',
-    'emailPopup.benefit3': 'zu Premium (bald verfügbar!)',
+    'emailPopup.benefit3Bold': '7 Tage Premium testen',
+    'emailPopup.benefit3': 'sobald du ein Konto hast',
     'emailPopup.namePlaceholder': 'Vorname (optional)',
     'emailPopup.placeholder': 'Gib deine E-Mail-Adresse ein',
     'emailPopup.submit': 'Meine kostenlosen Zusammenfassungen holen →',

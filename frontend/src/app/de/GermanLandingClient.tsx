@@ -37,7 +37,7 @@ export default function GermanLandingClient({ initialLanguageCookie }: Props) {
             transition={{ duration: 0.6 }}
           >
             <div className="inline-flex items-center px-4 py-2 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 text-sm font-medium mb-6">
-              🇩🇪 450+ Bücher auf Deutsch · 220 mit Audio
+              🇩🇪 450+ Bücher auf Deutsch · 150+ mit Audio
             </div>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
@@ -104,7 +104,6 @@ export default function GermanLandingClient({ initialLanguageCookie }: Props) {
                 <li>Drei abstrakte „Key Takeaways" pro Buch</li>
                 <li>Englische Übersetzung – holprig, voller Anglizismen</li>
                 <li>Du weißt was, aber nicht wie</li>
-                <li>9,99 € / Monat oder 79,99 €/Jahr</li>
               </ul>
             </motion.div>
 
@@ -123,7 +122,7 @@ export default function GermanLandingClient({ initialLanguageCookie }: Props) {
                 <li>Komplett auf Deutsch, zum Lesen und teilweise zum Hören</li>
                 <li>„Was machst du Montag damit?" am Ende jeder Zusammenfassung</li>
                 <li>
-                  9,99 €/Monat oder <strong>6,67 €/Monat</strong> mit Jahresabo (Blinkist: 12,99 €/Monat)
+                  9,99 €/Monat oder <strong>6,67 €/Monat</strong> mit Jahresabo
                 </li>
               </ul>
             </motion.div>
@@ -156,7 +155,7 @@ export default function GermanLandingClient({ initialLanguageCookie }: Props) {
             <Feature
               icon={<Headphones className="w-8 h-8" />}
               title="Echte Audio-Erzählung"
-              description="220 Bücher mit Neural2-Sprache vertont. Hör beim Pendeln, Sport oder Kochen."
+              description="Über 150 deutsche Bücher mit Neural2-Sprache vertont. Hör beim Pendeln, Sport oder Kochen."
               gradient="from-purple-500 to-pink-500"
             />
             <Feature
@@ -218,7 +217,7 @@ export default function GermanLandingClient({ initialLanguageCookie }: Props) {
             <ArrowRight className="w-5 h-5" />
           </Link>
           <p className="text-sm mt-4 opacity-75">
-            Über 450 Bücher · 220 mit echtem Audio · 6,67 €/Monat im Jahresabo
+            Über 450 Bücher · 150+ mit echtem Audio · 6,67 €/Monat im Jahresabo
           </p>
         </div>
       </section>

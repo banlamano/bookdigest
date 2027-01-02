@@ -48,7 +48,7 @@ export default function AboutPage() {
             <div className="text-gray-600 dark:text-gray-400">{t('about.statsSummaries')}</div>
           </div>
           <div className="text-center">
-            <div className="text-4xl font-bold text-primary-600 dark:text-primary-400 mb-2">220</div>
+            <div className="text-4xl font-bold text-primary-600 dark:text-primary-400 mb-2">250+</div>
             <div className="text-gray-600 dark:text-gray-400">{t('about.statsAudio')}</div>
           </div>
           <div className="text-center">

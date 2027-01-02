@@ -140,7 +140,6 @@ export default function EmailCapturePopup() {
               {/* Subheading */}
               <p className="text-gray-600 dark:text-gray-300 text-center mb-6">
                 {t('emailPopup.subtitle')}
-                {' '}{t('emailPopup.discount')} <span className="font-bold text-primary-600">{t('emailPopup.discountAmount')}</span>
               </p>
 
               {/* Benefits */}

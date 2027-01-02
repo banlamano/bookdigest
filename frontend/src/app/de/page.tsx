@@ -6,8 +6,7 @@ export const metadata: Metadata = {
   title: 'BookDigest – Buchzusammenfassungen auf Deutsch in 15 Minuten',
   description:
     'Über 450 deutsche Buchzusammenfassungen: Business, Selbsthilfe, Psychologie. ' +
-    'Jede Zusammenfassung endet mit "Was machst du Montag damit?" – konkrete Schritte statt nur Theorie. ' +
-    'Bessere und günstigere Alternative zu Blinkist.',
+    'Jede Zusammenfassung endet mit "Was machst du Montag damit?" – konkrete Schritte statt nur Theorie.',
   keywords: [
     'Buchzusammenfassungen',
     'Bücher Zusammenfassung deutsch',
